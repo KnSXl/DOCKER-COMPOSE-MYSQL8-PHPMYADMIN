@@ -1,6 +1,6 @@
 # DOCKER-COMPOSE.YML + MYSQL 8 + PHPMYADMIN
 
-Ambiente Docker contendo MySQL 8 e phpMyAdmin para gerenciamento e administração de bancos de dados.
+Um arquivo docker-compose.yml com MySQL 8 e phpMyAdmin para gerenciar o MySQL.
 
 ## REQUISITOS
 
