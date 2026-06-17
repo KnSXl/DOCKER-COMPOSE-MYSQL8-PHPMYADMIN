@@ -9,7 +9,7 @@ services:    # Define os serviços (containers) que serão executados pelo Docke
             MYSQL_ROOT_PASSWORD: rootpassword    # Senha do usuário root do MySQL.
             MYSQL_DATABASE: database             # Cria automaticamente um banco de dados com esse nome.
             MYSQL_USER: user                     # Cria um usuário comum com esse nome.
-            MYSQL_PASSWORD: password             # Define a senha do usuário comum criado.
+            MYSQL_PASSWORD: userpassword             # Define a senha do usuário comum criado.
         ports:                                   # Mapeia portas entre a máquina host e o container.
             - 3306:3306                          # Porta 3306 do host apontando para a porta 3306 do MySQL.
         volumes:                                 # Define volumes para persistência de dados.
@@ -26,7 +26,7 @@ services:    # Define os serviços (containers) que serão executados pelo Docke
             PMA_HOST: db                # Informa o hostname do servidor MySQL (nome do serviço).
             PMA_PORT: 3306              # Informa a porta utilizada pelo MySQL.
         ports:                          # Mapeia portas entre a máquina host e o container.
-            - 8000:80                   # Acessa o phpMyAdmin pela porta 8080 do host.
+            - 8000:80                   # Acessa o phpMyAdmin pela porta 8000 do host.
 
 volumes:        # Declara os volumes utilizados pelos serviços.
     db_data:    # Volume nomeado para armazenar os dados persistentes do MySQL.
