@@ -1,32 +1,35 @@
+name: ${NAME:-app}    # Define o nome do projeto Docker Compose.
+
 services:    # Define os serviços (containers) que serão executados pelo Docker Compose.
 
     # MySQL
     db:
-        image: mysql:8.0                         # Utiliza a imagem oficial do MySQL na versão 8.0.
-        container_name: mysql                    # Define um nome fixo para o container (opcional).
-        restart: always                          # Reinicia automaticamente o container caso ele pare.
-        environment:                             # Define variáveis de ambiente para configurar o MySQL.
-            MYSQL_ROOT_PASSWORD: rootpassword    # Senha do usuário root do MySQL.
-            MYSQL_DATABASE: database             # Cria automaticamente um banco de dados com esse nome.
-            MYSQL_USER: user                     # Cria um usuário comum com esse nome.
-            MYSQL_PASSWORD: userpassword         # Define a senha do usuário comum criado.
-        ports:                                   # Mapeia portas entre a máquina host e o container.
-            - 3306:3306                          # Porta 3306 do host apontando para a porta 3306 do MySQL.
-        volumes:                                 # Define volumes para persistência de dados.
-            - db_data:/var/lib/mysql             # Armazena os dados do MySQL em um volume Docker.
+        image: mysql:8.0                                              # Utiliza a imagem oficial do MySQL na versão 8.0.
+        container_name: mysql                                         # Define um nome fixo para o container (opcional).
+        restart: always                                               # Reinicia automaticamente o container caso ele pare.
+        environment:                                                  # Define variáveis de ambiente para configurar o MySQL.
+            MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-rootpassword}    # Senha do usuário root do MySQL.
+            MYSQL_DATABASE: ${DB_DATABASE:-app}                       # Cria automaticamente um banco de dados com esse nome.
+            MYSQL_USER: ${DB_USER:-user}                              # Cria um usuário comum com esse nome.
+            MYSQL_PASSWORD: ${DB_PASSWORD:-userpassword}              # Define a senha do usuário comum criado.
+            TZ: ${DB_TZ:-UTC}                                         # Define o fuso horário utilizado pelo container.
+        ports:                                                        # Mapeia portas entre a máquina host e o container.
+            - ${DB_PORT:-3306}:3306                                   # Porta 3306 do host apontando para a porta 3306 do MySQL.
+        volumes:                                                      # Define volumes para persistência de dados.
+            - db_data:/var/lib/mysql                                  # Armazena os dados do MySQL em um volume Docker.
 
     # phpMyAdmin
-    phpmyadmin:                         # Serviço responsável pela interface web de administração do MySQL.
-        image: phpmyadmin               # Utiliza a imagem oficial do phpMyAdmin.
-        container_name: phpmyadmin      # Define um nome fixo para o container (opcional).
-        restart: always                 # Reinicia automaticamente o container caso ele pare.
-        depends_on:                     # Define dependências entre serviços.
-            - db                        # Garante que o serviço MySQL seja iniciado antes.
-        environment:                    # Define variáveis de ambiente do phpMyAdmin.
-            PMA_HOST: db                # Informa o hostname do servidor MySQL (nome do serviço).
-            PMA_PORT: 3306              # Informa a porta utilizada pelo MySQL.
-        ports:                          # Mapeia portas entre a máquina host e o container.
-            - 8000:80                   # Acessa o phpMyAdmin pela porta 8000 do host.
+    phpmyadmin:                              # Serviço responsável pela interface web de administração do MySQL.
+        image: phpmyadmin                    # Utiliza a imagem oficial do phpMyAdmin.
+        container_name: phpmyadmin           # Define um nome fixo para o container (opcional).
+        restart: always                      # Reinicia automaticamente o container caso ele pare.
+        depends_on:                          # Define dependências entre serviços.
+            - db                             # Garante que o serviço MySQL seja iniciado antes.
+        environment:                         # Define variáveis de ambiente do phpMyAdmin.
+            PMA_HOST: db                     # Informa o hostname do servidor MySQL (nome do serviço).
+            PMA_PORT: ${DB_PORT:-3306}       # Informa a porta utilizada pelo MySQL.
+        ports:                               # Mapeia portas entre a máquina host e o container.
+            - ${PHPMYADMIN_PORT:-8000}:80    # Acessa o phpMyAdmin pela porta 8000 do host.
 
 volumes:        # Declara os volumes utilizados pelos serviços.
     db_data:    # Volume nomeado para armazenar os dados persistentes do MySQL.
